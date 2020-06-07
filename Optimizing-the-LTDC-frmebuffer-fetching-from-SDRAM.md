@@ -3,3 +3,14 @@ AHB Bus matrix는 burst access가 1 Kbyte를 초과하지 못하도록 금지한
 이 문제를 해결하기 위해서는 다음과 같은 방법을 사용해야 한다. 
 > * 화면의 가로 길이를 줄이거나 color depth를 조정
 > * line 마다 dummy byte를 추가하여 64byte의 배수가 되게 조정 
+
+----- add example of 480x272 display with 24 bpp ------
+-------------------------------------------------------
+
+**Using two separate banks in SDRAM**
+SDRAM은 여러개의 bank로 구성되어 있다.
+만약 bank에 무작위로 접속하게 하면 메모리접속 지연이 발생할 수 있으므로 LTDC만 접속할 수 있는 bank를 설정하여야 한다. 
+이중 버퍼를 사용한다면 각 버퍼를 별개의 독립적인 bank에 할당하는 것을 추천한다. 
+![](https://user-images.githubusercontent.com/16447626/83958565-3f6b6480-a8ae-11ea-826c-2a956dd3cc9a.jpg)
+
+
